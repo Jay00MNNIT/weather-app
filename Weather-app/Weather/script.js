@@ -1,4 +1,6 @@
-const BACKEND = "http://127.0.0.1:8000";
+const BACKEND = ["127.0.0.1", "localhost"].includes(location.hostname)
+    ? "http://127.0.0.1:8000"
+    : "https://weather-app-dlry.onrender.com";
 const $ = (selector) => document.querySelector(selector);
 
 let unit ="C";
