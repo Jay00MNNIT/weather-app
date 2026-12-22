@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+  
+    <link rel="stylesheet" href="weather.css">
+    <link rel="icon" href="sunny.png">
+</head>
+<body>
+
+    <div class="card">
+        <div class="search">
+            <input type="text" id="searchTxt" placeholder="Enter city name" spellcheck="false" autocomplete="off" list="cityList">
+            <datalist id="cityList"></datalist>
+            <button id="searchBtn" aria-label="Search"><img src="icons8-search.gif" alt="Search"></button>
+            <button id="locBtn" aria-label="Use my location" title="Use my location">📍</button>
+            <button id="unitBtn" aria-label="Change temperature unit">°F</button>
+        </div>
+        <div class="recent" id="recent"></div>
+        <div class="loader" id="loader"></div>
+
+            <p class="error">Invalid City Name</p>
+
+        <div class="weather">
+            <img src="sunny.png" class="weather-icon" alt="Weather icon">
+            <h1 class="temp">--°C</h1>
+            <h2 class="city">--</h2> 
+            <p class="desc"></p>
+            <p class="datetime"></p>
+
+            <div class="details">
+                <div class="tile"><span>💧 Humidity</span><p id="humidity">--</p></div>
+                <div class="tile"><span>💨 Wind</span><p id="wind">--</p></div>
+                <div class="tile"><span>𝄟⃝💞 Feels like</span><p id="feels">--</p></div>
+                <div class="tile"><span>🌄 Sunrise</span><p id="sunrise">--</p></div>
+                <div class="tile"><span>🌇 Sunset</span><p id="sunset">--</p></div>
+                <div class="tile"><span>🗜 Pressure</span><p id="pressure">--</p></div>
+                <div class="tile"><span>😶‍🌫️ Visibility</span><p id="visibility">--</p></div>
+                <div class="tile"><span>🌫️ Air quality (US AQI)</span><p id="aqi">--</p></div>
+            </div>
+            <p class="who" id="who"></p>
+
+            <h3 class="section-title">Next 24 Hours</h3>
+            <div class="hourly" id="hourly"></div>
+
+            <h3 class="section-title">5-Day Forecast</h3>
+            <div class="forecast" id="forecast"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
