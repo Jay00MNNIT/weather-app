@@ -13,10 +13,11 @@ BASE = "https://api.openweathermap.org"
 
 app = FastAPI(title="Weather App Backend")
 
-# Only these websites may call this backend from a browser.
+origins = os.getenv("ALLOWED_ORIGINS", "https://127.0.0.1:5500, http://localhost:5500").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500", "http://localhost:5500"],
+    allow_origins=[o.strip() for o in origins if o.strip()],
     allow_methods=["GET"],
     allow_headers=["*"],
 )
