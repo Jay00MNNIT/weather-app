@@ -188,3 +188,9 @@ tile p {
     font-size: 14px;
     font-weight: 600;
 }
+.wake {
+    display: none;
+    font-size: 14px;
+    margin-top: 10px;
+    opacity: 0.9;
+}

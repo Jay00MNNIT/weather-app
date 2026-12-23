@@ -73,6 +73,8 @@ function showError(message) {
 async function loadWeather(query) {
     $("#loader").style.display = "block";   // new: show spinner
     $(".error").style.display = "none";     // new: hide the old error
+    // new: show the message if loading takes longer than 5 seconds 
+    const wakeTimer = setTimeout(() => { $("#wake").style.display = "block"; }, 5000);
 
     try {
         const {w, air, fc } = await getJSON(`${BACKEND}/api/weather?${query}`);
@@ -85,6 +87,8 @@ async function loadWeather(query) {
         else showError("Something went wrong. Check your internet and try again.");
     }
     finally {
+        clearTimeout(wakeTimer);
+        $("#wake").style.display = "none";
         $("#loader").style.display = "none";    // new: hide spinner
     }
 }
@@ -257,3 +261,4 @@ async function setCityBackground(city) {
     });
 
     updateUnitBtn();
+    fetch(`${BACKEND}/`).catch(() => {});
